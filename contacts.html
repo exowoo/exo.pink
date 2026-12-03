@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,9 +25,17 @@
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 
-  main { max-width: 760px; margin: 0 auto; padding: clamp(56px, 12vw, 140px) clamp(20px, 5vw, 40px); }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(56px, 12vw, 140px) clamp(20px, 5vw, 40px);
+  }
 
   h1 {
     font-family: var(--display);
@@ -36,9 +45,14 @@
     letter-spacing: -0.035em;
     text-align: center;
   }
-  .lede { color: var(--muted); margin-top: 20px; max-width: 44ch; }
 
-  ul { list-style: none; padding: 0; margin-top: clamp(36px, 6vw, 64px); border-top: 1px solid var(--line); }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(36px, 6vw, 64px);
+    border-top: 1px solid var(--line);
+  }
+
   li { border-bottom: 1px solid var(--line); }
 
   .row {
@@ -56,16 +70,24 @@
     border: 0;
     cursor: pointer;
   }
+
   .row:hover { color: var(--accent); }
+
   .name {
     font-family: var(--display);
     font-weight: 700;
     font-size: clamp(0.8rem, 2.25vw, 1.2rem);
     letter-spacing: -0.02em;
   }
-  .handle { color: var(--muted); font-size: 0.95rem; overflow-wrap: anywhere; text-align: right; }
+
+  .handle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
   .row:hover .handle { color: var(--text); }
-  .row.copied .handle { color: var(--accent); }
 
   @media (max-width: 520px) {
     .row { grid-template-columns: 1fr; }
@@ -78,59 +100,60 @@
   <h1>You can find me on:</h1>
 
   <ul>
-    <!-- Replace each handle and link with your own -->
     <li>
-      <button class="row" type="button" data-copy="dragonknot">
+      <a class="row"
+         href="https://discord.com/users/dragonknot"
+         target="_blank" rel="noopener">
         <span class="name">Discord</span>
         <span class="handle">dragonknot</span>
-      </button>
+      </a>
     </li>
+
     <li>
-      <a class="row" href="https://t.me/exobweh" target="_blank" rel="noopener">
+      <a class="row"
+         href="https://t.me/exobweh"
+         target="_blank" rel="noopener">
         <span class="name">Telegram</span>
         <span class="handle">@exobweh</span>
       </a>
     </li>
+
     <li>
-      <a class="row" href="https://steamcommunity.com/id/exobweh" target="_blank" rel="noopener">
+      <a class="row"
+         href="https://steamcommunity.com/id/exobweh"
+         target="_blank" rel="noopener">
         <span class="name">Steam</span>
         <span class="handle">exobweh</span>
       </a>
     </li>
+
     <li>
-      <a class="row" href="https://x.com/exobweh" target="_blank" rel="noopener">
+      <a class="row"
+         href="https://x.com/exobweh"
+         target="_blank" rel="noopener">
         <span class="name">X</span>
         <span class="handle">@exobweh</span>
       </a>
     </li>
+
     <li>
-      <a class="row" href="https://x.com/exobwehAD" target="_blank" rel="noopener">
+      <a class="row"
+         href="https://x.com/exobwehAD"
+         target="_blank" rel="noopener">
         <span class="name">X (ad)</span>
         <span class="handle">@exobwehAD</span>
       </a>
     </li>
+
     <li>
-      <a class="row" href="https://www.last.fm/user/exxowo" target="_blank" rel="noopener">
+      <a class="row"
+         href="https://www.last.fm/user/exxowo"
+         target="_blank" rel="noopener">
         <span class="name">LastFM</span>
         <span class="handle">exxowo</span>
       </a>
     </li>
   </ul>
 </main>
-
-<script>
-  // Discord row: copy the username instead of opening a link
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    var handle = btn.querySelector('.handle');
-    var original = handle.textContent;
-    btn.addEventListener('click', function () {
-      navigator.clipboard.writeText(btn.dataset.copy).then(function () {
-        btn.classList.add('copied');
-        handle.textContent = 'Copied';
-        setTimeout(function () { btn.classList.remove('copied'); handle.textContent = original; }, 1600);
-      });
-    });
-  });
-</script>
 </body>
 </html>
